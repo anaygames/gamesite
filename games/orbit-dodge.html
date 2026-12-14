@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101812">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Orbit Dodge — Little Arcade</title>
+    <style>
+      :root { color-scheme: dark; --bg: #101812; --panel: #17231b; --text: #f0f3e8; --muted: #9da99c; --lime: #c4f06b; }
+      * { box-sizing: border-box; }
+      body { display: grid; min-height: 100vh; margin: 0; padding: 24px; place-items: center; background: radial-gradient(ellipse at 50% 20%, #263b2b, var(--bg) 67%); color: var(--text); font-family: "Segoe UI", sans-serif; }
+      .game { width: min(100%, 560px); }
+      .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+      a { color: var(--muted); font-size: 13px; text-decoration: none; }
+      a:hover { color: var(--lime); }
+      h1 { margin: 0; font-size: 19px; letter-spacing: -0.04em; }
+      .score { color: var(--lime); font: 13px ui-monospace, monospace; }
+      canvas { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid #334333; border-radius: 12px; background: #111a14; touch-action: none; }
+      .help { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; text-align: center; }
+      .help strong { color: var(--text); }
+      button { margin-left: 8px; padding: 7px 11px; border: 1px solid #536546; border-radius: 6px; background: #253323; color: var(--lime); font: inherit; cursor: pointer; }
+      button:hover { background: #34462e; }
+    </style>
+  </head>
+  <body>
+    <main class="game">
+      <div class="topbar">
+        <a href="../">← All games</a>
+        <h1>Orbit Dodge</h1>
+        <span class="score">SCORE <span id="score">0</span></span>
+      </div>
+      <canvas id="game" width="720" height="540" aria-label="Orbit Dodge game area"></canvas>
+      <p class="help"><strong>Move:</strong> arrow keys, WASD, or drag · Dodge the asteroids and see how long you last.<button id="restart" type="button">Restart</button></p>
+    </main>
+    <script>
+      const canvas = document.querySelector("#game");
+      const ctx = canvas.getContext("2d");
+      const scoreDisplay = document.querySelector("#score");
+      const player = { x: 360, y: 430, radius: 11, speed: 5 };
+      const keys = new Set();
+      let rocks = [];
+      let score = 0;
+      let ended = false;
+      let frame = 0;
+
+      function reset() {
+        player.x = 360;
+        player.y = 430;
+        rocks = [];
+        score = 0;
+        frame = 0;
+        ended = false;
+        scoreDisplay.textContent = "0";
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#111a14";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < 45; i++) {
+          const x = (i * 193) % canvas.width;
+          const y = (i * 317 + frame * 0.25) % canvas.height;
+          ctx.fillStyle = i % 4 === 0 ? "#a4bf7c" : "#536458";
+          ctx.fillRect(x, y, i % 4 === 0 ? 2 : 1, i % 4 === 0 ? 2 : 1);
+        }
+
+        if (!ended) {
+          if (keys.has("ArrowLeft") || keys.has("a")) player.x -= player.speed;
+          if (keys.has("ArrowRight") || keys.has("d")) player.x += player.speed;
+          if (keys.has("ArrowUp") || keys.has("w")) player.y -= player.speed;
+          if (keys.has("ArrowDown") || keys.has("s")) player.y += player.speed;
+          player.x = Math.max(player.radius, Math.min(canvas.width - player.radius, player.x));
+          player.y = Math.max(player.radius, Math.min(canvas.height - player.radius, player.y));
+
+          if (frame % 34 === 0) {
+            const radius = 9 + Math.random() * 13;
+            rocks.push({ x: radius + Math.random() * (canvas.width - 2 * radius), y: -radius, r: radius, speed: 2.4 + Math.random() * 2.4 + score / 800 });
+          }
+          rocks.forEach(rock => { rock.y += rock.speed; });
+          rocks = rocks.filter(rock => rock.y < canvas.height + rock.r);
+          score++;
+          scoreDisplay.textContent = Math.floor(score / 6);
+          if (rocks.some(rock => Math.hypot(player.x - rock.x, player.y - rock.y) < player.radius + rock.r - 3)) ended = true;
+        }
+
+        rocks.forEach(rock => {
+          ctx.beginPath();
+          ctx.arc(rock.x, rock.y, rock.r, 0, Math.PI * 2);
+          ctx.fillStyle = "#b77868";
+          ctx.fill();
+          ctx.strokeStyle = "#e0a48c";
+          ctx.stroke();
+        });
+        ctx.beginPath();
+        ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#c4f06b";
+        ctx.shadowColor = "#c4f06b";
+        ctx.shadowBlur = 18;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        if (ended) {
+          ctx.fillStyle = "rgb(10 16 11 / 75%)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#f0f3e8";
+          ctx.textAlign = "center";
+          ctx.font = "600 34px Segoe UI, sans-serif";
+          ctx.fillText("Game over", canvas.width / 2, canvas.height / 2 - 8);
+          ctx.fillStyle = "#c4f06b";
+          ctx.font = "16px Segoe UI, sans-serif";
+          ctx.fillText("Hit Restart to take another run", canvas.width / 2, canvas.height / 2 + 25);
+        } else {
+          frame++;
+          requestAnimationFrame(draw);
+        }
+      }
+
+      window.addEventListener("keydown", event => {
+        const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+        if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(key)) event.preventDefault();
+        keys.add(key);
+      });
+      window.addEventListener("keyup", event => keys.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key));
+      canvas.addEventListener("pointermove", event => {
+        if (event.buttons) {
+          const rect = canvas.getBoundingClientRect();
+          player.x = (event.clientX - rect.left) * canvas.width / rect.width;
+          player.y = (event.clientY - rect.top) * canvas.height / rect.height;
+        }
+      });
+      document.querySelector("#restart").addEventListener("click", () => { reset(); draw(); });
+      reset();
+      draw();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101812">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Pocket Pairs — Little Arcade</title>
+    <style>
+      :root { color-scheme: dark; --bg: #101812; --panel: #17231b; --text: #f0f3e8; --muted: #9da99c; --lime: #c4f06b; }
+      * { box-sizing: border-box; }
+      body { display: grid; min-height: 100vh; margin: 0; padding: 24px; place-items: center; background: radial-gradient(ellipse at 50% 20%, #392839, var(--bg) 68%); color: var(--text); font-family: "Segoe UI", sans-serif; }
+      .game { width: min(100%, 500px); }
+      .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+      a { color: var(--muted); font-size: 13px; text-decoration: none; }
+      a:hover { color: var(--lime); }
+      h1 { margin: 0; font-size: 19px; letter-spacing: -0.04em; }
+      .moves { color: var(--lime); font: 13px ui-monospace, monospace; }
+      .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      .card { display: grid; min-height: 102px; place-items: center; border: 1px solid #62485d; border-radius: 10px; background: #302333; color: #f5e5bb; font-size: 32px; cursor: pointer; transition: transform 140ms, background 140ms; }
+      .card:hover:not(:disabled) { transform: translateY(-2px); background: #49364a; }
+      .card:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+      .card.revealed { border-color: #8d7590; background: #62485d; }
+      .card.matched { border-color: #829e52; background: #30402b; color: var(--lime); cursor: default; }
+      .card:disabled { opacity: 1; }
+      .message { min-height: 24px; margin: 16px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
+      .actions { margin-top: 10px; text-align: center; }
+      button { padding: 8px 13px; border: 1px solid #536546; border-radius: 6px; background: #253323; color: var(--lime); font: inherit; cursor: pointer; }
+      button:hover { background: #34462e; }
+      @media (max-width: 420px) { .board { gap: 7px; } .card { min-height: 78px; } }
+    </style>
+  </head>
+  <body>
+    <main class="game">
+      <div class="topbar">
+        <a href="../">← All games</a>
+        <h1>Pocket Pairs</h1>
+        <span class="moves">MOVES <span id="moves">0</span></span>
+      </div>
+      <div class="board" id="board" aria-label="Memory matching game"></div>
+      <p class="message" id="message" aria-live="polite">Find all 8 matching pairs.</p>
+      <div class="actions"><button id="restart" type="button">Shuffle &amp; restart</button></div>
+    </main>
+    <script>
+      const symbols = ["✿", "☼", "✦", "☾", "❋", "♥", "♧", "✧"];
+      const board = document.querySelector("#board");
+      const movesDisplay = document.querySelector("#moves");
+      const message = document.querySelector("#message");
+      let first = null;
+      let locked = false;
+      let moves = 0;
+      let matches = 0;
+
+      function startGame() {
+        const cards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+        first = null;
+        locked = false;
+        moves = 0;
+        matches = 0;
+        movesDisplay.textContent = "0";
+        message.textContent = "Find all 8 matching pairs.";
+        board.replaceChildren();
+
+        cards.forEach((symbol, index) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "card";
+          card.textContent = "?";
+          card.setAttribute("aria-label", `Card ${index + 1}, hidden`);
+          card.addEventListener("click", () => reveal(card, symbol, index));
+          board.append(card);
+        });
+      }
+
+      function reveal(card, symbol, index) {
+        if (locked || card.classList.contains("revealed") || card.classList.contains("matched")) return;
+        card.textContent = symbol;
+        card.classList.add("revealed");
+        card.setAttribute("aria-label", `${symbol}, revealed`);
+
+        if (!first) {
+          first = { card, symbol, index };
+          return;
+        }
+
+        moves++;
+        movesDisplay.textContent = String(moves);
+        if (first.symbol === symbol && first.index !== index) {
+          first.card.classList.replace("revealed", "matched");
+          card.classList.replace("revealed", "matched");
+          first.card.disabled = true;
+          card.disabled = true;
+          first = null;
+          matches++;
+          if (matches === symbols.length) message.textContent = `You found them all in ${moves} moves. Lovely work!`;
+          return;
+        }
+
+        locked = true;
+        const previous = first.card;
+        first = null;
+        window.setTimeout(() => {
+          for (const hidden of [previous, card]) {
+            hidden.textContent = "?";
+            hidden.classList.remove("revealed");
+            hidden.setAttribute("aria-label", "Hidden card");
+          }
+          locked = false;
+        }, 750);
+      }
+
+      document.querySelector("#restart").addEventListener("click", startGame);
+      startGame();
+    </script>
+  </body>
+</html>
