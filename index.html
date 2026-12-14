@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101812">
+    <meta name="description" content="A tiny arcade of games you can play right in your browser.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Little Arcade — pick a game</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Little Arcade home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>little arcade</span>
+      </a>
+      <span class="header-note">A small collection of big distractions</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="status-dot"></span> OPEN FOR PLAY</p>
+        <h1 id="page-title">Choose your<br><span>next little adventure.</span></h1>
+        <p class="intro-copy">No downloads, no fuss. Pick a game and jump right in.</p>
+      </section>
+
+      <section class="library" aria-labelledby="library-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE COLLECTION</p>
+            <h2 id="library-title">Games <span class="game-count">02</span></h2>
+          </div>
+          <span class="section-note">Pick one. Play a while.</span>
+        </div>
+
+        <div class="game-grid">
+          <a class="game-card" href="games/orbit-dodge.html">
+            <div class="game-art art-orbit">
+              <span class="art-label">ARCADE · 01</span>
+              <span class="orbit orbit-one"></span>
+              <span class="orbit orbit-two"></span>
+              <span class="orbit-core" aria-hidden="true">✦</span>
+              <span class="orbit-player" aria-hidden="true"></span>
+              <span class="art-caption">STAY IN<br>THE ORBIT</span>
+              <span class="art-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="card-details">
+              <div>
+                <h3>Orbit Dodge</h3>
+                <p>Dodge the incoming asteroids.</p>
+              </div>
+              <span class="play-icon" aria-hidden="true">▶</span>
+            </div>
+          </a>
+
+          <a class="game-card" href="games/pocket-pairs.html">
+            <div class="game-art art-pairs">
+              <span class="art-label">PUZZLE · 02</span>
+              <span class="pair-card pair-a">✿</span>
+              <span class="pair-card pair-b">☼</span>
+              <span class="pair-card pair-c">✿</span>
+              <span class="pair-card pair-d">✦</span>
+              <span class="art-caption">FIND YOUR<br>OTHER HALF</span>
+              <span class="art-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="card-details">
+              <div>
+                <h3>Pocket Pairs</h3>
+                <p>Find every matching pair.</p>
+              </div>
+              <span class="play-icon" aria-hidden="true">▶</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>MADE FOR PLAYING</span>
+      <span>Little games, right here.</span>
+    </footer>
+  </body>
+</html>
