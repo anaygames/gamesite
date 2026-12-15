@@ -1,12 +1,14 @@
 :root {
   color-scheme: dark;
-  --background: #101812;
-  --surface: #17231b;
-  --surface-raised: #1d2b21;
-  --text: #f0f3e8;
-  --muted: #9da99c;
-  --accent: #c4f06b;
-  --line: #2a392d;
+  --background: #09051a;
+  --surface: #14102b;
+  --surface-raised: #211447;
+  --text: #f8f3ff;
+  --muted: #aaa2c7;
+  --accent: #df67ff;
+  --accent-blue: #5be7ff;
+  --accent-pink: #ff55aa;
+  --line: #35255e;
   --mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
   --sans: "DM Sans", "Segoe UI", sans-serif;
 }
@@ -20,7 +22,9 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 50% 12%, rgb(42 68 45 / 22%), transparent 48%),
+    radial-gradient(ellipse at 18% 8%, rgb(112 45 255 / 20%), transparent 38%),
+    radial-gradient(ellipse at 82% 18%, rgb(255 63 178 / 12%), transparent 34%),
+    radial-gradient(ellipse at 50% 100%, rgb(39 151 255 / 10%), transparent 42%),
     var(--background);
   color: var(--text);
   font-family: var(--sans);
@@ -60,9 +64,10 @@ a {
   height: 30px;
   place-items: center;
   border-radius: 9px;
-  background: var(--accent);
-  color: var(--background);
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent), var(--accent-pink));
+  color: #09051a;
   font-size: 20px;
+  box-shadow: 0 0 18px rgb(223 103 255 / 55%), 0 0 30px rgb(91 231 255 / 22%);
 }
 
 .header-note,
@@ -101,8 +106,8 @@ main {
   height: 7px;
   margin-right: 6px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 12px rgb(196 240 107 / 70%);
+  background: var(--accent-blue);
+  box-shadow: 0 0 12px rgb(91 231 255 / 90%), 0 0 24px rgb(223 103 255 / 55%);
   vertical-align: 1px;
 }
 
@@ -115,7 +120,11 @@ h1 {
 }
 
 h1 span {
-  color: var(--accent);
+  color: transparent;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent), var(--accent-pink));
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 0 18px rgb(223 103 255 / 32%));
 }
 
 .intro-copy {
@@ -161,14 +170,16 @@ h1 span {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
+  box-shadow: 0 14px 38px rgb(5 2 24 / 24%);
   text-decoration: none;
-  transition: border-color 160ms ease, transform 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .game-card:hover,
 .game-card:focus-visible {
   transform: translateY(-4px);
-  border-color: #687b52;
+  border-color: var(--accent);
+  box-shadow: 0 0 24px rgb(223 103 255 / 18%), 0 16px 42px rgb(5 2 24 / 38%);
 }
 
 .game-card:focus-visible {
@@ -186,8 +197,8 @@ h1 span {
 
 .art-orbit {
   background:
-    radial-gradient(ellipse at 50% 115%, #32503b 0, transparent 46%),
-    radial-gradient(circle at 50% 50%, #1e3525, #122019 68%);
+    radial-gradient(ellipse at 50% 115%, rgb(91 231 255 / 24%) 0, transparent 46%),
+    radial-gradient(circle at 50% 50%, #30205c, #160d38 68%);
 }
 
 .art-label {
@@ -203,7 +214,7 @@ h1 span {
   position: absolute;
   width: 190px;
   height: 190px;
-  border: 1px solid rgb(196 240 107 / 27%);
+  border: 1px solid rgb(91 231 255 / 38%);
   border-radius: 50%;
   transform: rotate(-24deg) scaleY(0.47);
 }
@@ -211,15 +222,16 @@ h1 span {
 .orbit-two {
   width: 245px;
   height: 245px;
-  border-color: rgb(196 240 107 / 15%);
+  border-color: rgb(223 103 255 / 26%);
   transform: rotate(38deg) scaleY(0.46);
 }
 
 .orbit-core {
   z-index: 1;
-  color: var(--accent);
+  color: var(--accent-blue);
   font-size: 55px;
-  filter: drop-shadow(0 0 24px rgb(196 240 107 / 48%));
+  text-shadow: 0 0 10px rgb(91 231 255 / 90%), 0 0 30px rgb(223 103 255 / 65%);
+  filter: drop-shadow(0 0 24px rgb(91 231 255 / 55%));
 }
 
 .orbit-player {
@@ -228,10 +240,10 @@ h1 span {
   left: calc(50% + 87px);
   width: 12px;
   height: 12px;
-  border: 3px solid #f5f6df;
+  border: 3px solid #fff2ff;
   border-radius: 50%;
-  background: #d7ed9b;
-  box-shadow: 0 0 13px rgb(196 240 107 / 80%);
+  background: var(--accent-pink);
+  box-shadow: 0 0 13px rgb(255 85 170 / 100%), 0 0 25px rgb(223 103 255 / 75%);
 }
 
 .art-caption {
@@ -255,8 +267,8 @@ h1 span {
 
 .art-pairs {
   background:
-    radial-gradient(ellipse at 50% 120%, #51384c 0, transparent 48%),
-    radial-gradient(circle at 50% 48%, #392839, #201923 72%);
+    radial-gradient(ellipse at 50% 120%, rgb(255 85 170 / 22%) 0, transparent 48%),
+    radial-gradient(circle at 50% 48%, #3b1f68, #1b103b 72%);
 }
 
 .pair-card {
@@ -265,10 +277,10 @@ h1 span {
   width: 58px;
   height: 72px;
   place-items: center;
-  border: 1px solid rgb(240 243 232 / 27%);
+  border: 1px solid rgb(248 243 255 / 32%);
   border-radius: 8px;
-  background: #62485d;
-  color: #f5e5bb;
+  background: #55308e;
+  color: #ffbaf0;
   font-size: 25px;
   box-shadow: 0 9px 24px rgb(0 0 0 / 22%);
 }
@@ -282,16 +294,18 @@ h1 span {
 .pair-b {
   top: 54px;
   left: calc(50% - 14px);
-  background: #c5e975;
-  color: #24311e;
+  background: var(--accent-blue);
+  color: #10103a;
+  box-shadow: 0 0 18px rgb(91 231 255 / 55%);
   transform: rotate(8deg);
 }
 
 .pair-c {
   top: 128px;
   left: calc(50% - 43px);
-  background: #d7a4ac;
-  color: #432b3a;
+  background: var(--accent-pink);
+  color: #32103a;
+  box-shadow: 0 0 18px rgb(255 85 170 / 45%);
   transform: rotate(-5deg);
 }
 
@@ -327,7 +341,7 @@ h1 span {
   width: 32px;
   height: 32px;
   place-items: center;
-  border: 1px solid #40513b;
+  border: 1px solid #5a3c8a;
   border-radius: 50%;
   color: var(--accent);
   font-size: 11px;
@@ -336,8 +350,9 @@ h1 span {
 
 .game-card:hover .play-icon,
 .game-card:focus-visible .play-icon {
-  background: var(--accent);
-  color: var(--background);
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink));
+  color: #09051a;
+  box-shadow: 0 0 16px rgb(223 103 255 / 48%);
 }
 
 .site-footer {
